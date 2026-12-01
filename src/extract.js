@@ -11,7 +11,7 @@ const extract = (doc, useTarget) => {
     const units = doc('trans-unit').toArray();
     const hasNotes = unit => doc(unit).find('note').length > 0;
     const noteField = (unit, field) =>
-      doc(unit).find(`note[from=${ field }]`).text();
+        doc(unit).find(`note[from=${ field }]`).text();
     const description = unit => noteField(unit, 'description');
     const meaning = unit => noteField(unit, 'meaning');
     const sourceField = useTarget ? 'target' : 'source';
@@ -30,4 +30,3 @@ const extract = (doc, useTarget) => {
 const isKey = val => !!val.match(/^[^.\s]*\.\S*$/);
 
 module.exports = extract;
-

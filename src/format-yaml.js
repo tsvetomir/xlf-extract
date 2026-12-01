@@ -25,9 +25,9 @@ const comment = unit => unit.description ?
 
 const formatLine = (unit, depth) =>
     [comment(unit), source(unit)]
-    .filter(line => line)
-    .map(line => indent(depth) + line)
-    .join('\n') + '\n';
+        .filter(line => line)
+        .map(line => indent(depth) + line)
+        .join('\n') + '\n';
 
 const formatKey = (root, key, depth) =>
     indent(depth) + key + ':\n' + format(root[key], depth + 1);
@@ -37,7 +37,7 @@ const format = (root, depth) =>
         root[key][leaf] ?
             formatLine(root[key][leaf], depth) :
             formatKey(root, key, depth)
-        )
+    )
         .join('\n');
 
 const formatYaml = units => {
@@ -47,4 +47,3 @@ const formatYaml = units => {
 };
 
 module.exports = formatYaml;
-

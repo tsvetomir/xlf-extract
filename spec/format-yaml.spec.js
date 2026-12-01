@@ -26,7 +26,7 @@ describe("formatYaml", function() {
     });
 
     it("outputs valid YAML", () => {
-        const data = yml.safeLoad(output);
+        const data = yml.load(output);
         expect(data.localized.component.hello).toEqual(units[1].source);
     });
 });
