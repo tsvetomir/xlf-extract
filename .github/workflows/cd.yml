@@ -33,7 +33,7 @@ jobs:
       - run: npm run lint
       - run: npm test
 
-      - run: npx --no-install semantic-release
+      - run: npx --yes semantic-release@26
         env:
           NPM_CONFIG_MIN_RELEASE_AGE: 3
           GITHUB_TOKEN: ${{ github.token }}
