@@ -29,7 +29,7 @@ describe("extract", function() {
         expect(units[1].source).toBe('Au Revoir!');
     });
 
-    it("extracts only messages with ID in meaning", function() {
+    it("ignores messages without a dotted key", function() {
         expect(units.length).toBe(3);
     });
 
@@ -41,5 +41,30 @@ describe("extract", function() {
     it("extracts interpolation expressions", function() {
         expect(units[2].source).toBe('{VAR_PLURAL, plural, =0 {just now} =1 {one minute ago} other {<x id="INTERPOLATION" equiv-text="{{minutes}}"/> minutes ago} }');
     });
-});
 
+    describe("custom trans-unit IDs", function() {
+        beforeEach(() => {
+            const messageData = fs.readFileSync(
+              './sample/messages-ngb.xml', { encoding: 'utf-8' });
+
+            messages = cheerio.load(
+              messageData, { xmlMode: true, decodeEntities: false });
+            units = extract(messages);
+        });
+
+        it("extracts note-less IDs and description-only units", function() {
+            expect(units).toEqual([
+                { id: 'ngb.alert.close', description: '', source: 'Close' },
+                { id: 'ngb.pagination.page', description: 'Page label',
+                  source: 'Page <x id="INTERPOLATION" equiv-text="{{page}}"/>' },
+                { id: 'app.meaning', description: '', source: 'Meaning wins' }
+            ]);
+        });
+
+        it("extracts targets for custom IDs, including interpolation", function() {
+            const targets = extract(messages, true);
+            expect(targets[0].source).toBe('Fermer');
+            expect(targets[1].source).toBe('Page <x id="INTERPOLATION" equiv-text="{{page}}"/>');
+        });
+    });
+});

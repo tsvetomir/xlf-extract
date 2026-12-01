@@ -52,6 +52,24 @@ The key will be persisted in the messages file as a "meaning":
 </trans-unit>
 ```
 
+If a unit has no meaning note, the extractor uses its `trans-unit` ID as the key instead. Keys must contain a dot and no whitespace. A meaning note takes precedence over the ID.
+
+For example, an ng-bootstrap unit without notes:
+
+```xml
+<trans-unit id="ngb.alert.close" datatype="html">
+  <source>Close</source>
+</trans-unit>
+```
+
+is extracted as:
+
+```yaml
+ngb:
+  alert:
+    close: Close
+```
+
 This utility will extract the source messages along with descriptions into a message bundle. This file is then copied and translated for different locales.
 
 The message bundle is an YAML file that lists all messages as a tree. For example, the `localized.component.hello` key and its translation are represented as:
@@ -71,4 +89,3 @@ To populate the message file with the translations from the message bundle, use 
 * [Sample usage in an i18n Angular app](https://github.com/tsvetomir/angular-cli-i18n-sample)
 * [Angular 2 - Internationalization (i18n)](https://angular.io/docs/ts/latest/cookbook/i18n.html)
 * [Deploying an i18n Angular app with angular-cli](https://medium.com/@feloy/deploying-an-i18n-angular-app-with-angular-cli-fc788f17e358#.2qlq8lfad)
-
