@@ -18,6 +18,7 @@ concurrency:
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: release
 
     steps:
       - uses: actions/checkout@v7.0.1
