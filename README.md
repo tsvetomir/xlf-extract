@@ -1,4 +1,3 @@
-[![Build Status](https://travis-ci.org/tsvetomir/xlf-extract.svg?branch=master)](https://travis-ci.org/tsvetomir/xlf-extract)
 [![npm version](https://badge.fury.io/js/xlf-extract.svg)](https://badge.fury.io/js/xlf-extract)
 
 # xlf-extract
@@ -86,6 +85,4 @@ To populate the message file with the translations from the message bundle, use 
 ## See Also
 
 * [xlf-translate companion tool](https://www.npmjs.com/package/xlf-translate)
-* [Sample usage in an i18n Angular app](https://github.com/tsvetomir/angular-cli-i18n-sample)
-* [Angular 2 - Internationalization (i18n)](https://angular.io/docs/ts/latest/cookbook/i18n.html)
-* [Deploying an i18n Angular app with angular-cli](https://medium.com/@feloy/deploying-an-i18n-angular-app-with-angular-cli-fc788f17e358#.2qlq8lfad)
+* [Angular - Work with translation files](https://angular.dev/guide/i18n/translation-files)
